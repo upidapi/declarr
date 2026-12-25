@@ -1,4 +1,5 @@
 {
+  lib,
   python3,
   fetchFromGitHub,
 }: let
@@ -56,7 +57,7 @@
 in
   python3.pkgs.buildPythonApplication {
     pname = "declarr";
-    version = "0.1.0";
+    version = (lib.importTOML ../pyproject.toml).project.version;
     pyproject = true;
 
     src = ../.;
