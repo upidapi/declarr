@@ -254,7 +254,7 @@ class JellyfinSyncEngine:
             )
 
     def sync(self):
-        log.debug(prettify(self.cfg))
+        log.debug(prettify(redact(self.cfg)))
 
         while 1:
             try:

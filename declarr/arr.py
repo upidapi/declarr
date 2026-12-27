@@ -741,7 +741,7 @@ class ArrSyncEngine:
 
     def sync(self):
         log.debug(
-            f"{self.cfg['declarr']['name']} cfg: {json.dumps(self.cfg, indent=2)}"
+            f"{self.cfg['declarr']['name']} cfg: {json.dumps(redact(self.cfg), indent=2)}"
         )
         self.r.get(self.base_url + "/ping").raise_for_status()
 
